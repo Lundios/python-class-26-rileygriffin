@@ -47,6 +47,7 @@ pets = ["Golden Dragon", "Ender Dragon", "Tiger", "Lion", "Wither Skeleton", "Bl
 
 enemyNames = ["Zealot", "Revenant Horror" ,"Bonzo" ,"Sadan", "Tarantula Broodfather", "Livid", "Thorn", "Necron"]
 
+NUMBER_FIELDS = [MAX_HP, DEFENSE, STRENGTH, CRIT_CHANCE, CRIT_DAMAGE, INTELLIGENCE, SPEED, WEAPON_DAMAGE, LEVEL, WINS, LOSSES]
 
 #------------------
 #CSV write/read
@@ -64,10 +65,25 @@ def readCharacter():
             character.append(row)
         return character
 
-def loadCharacters(characters):
-   with open(FILENAME, "b", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow(characters)
+#load save if exist, create if doesn't
+def loadCharacters():
+    #create list to hold data
+    characters = readCharacter()
+
+    #convert number values from str to int
+    for character in characters:
+        for position in NUMBER_FIELDS:
+            character[position] = int(character[position])
+
+    #create enemy characters if file empty
+    #adds to file and data list
+    if len(characters) == 0:
+        for name in enemyNames:
+            character = createCharacter(name)
+            characters.append(character)
+            writeCharacter(character)
+
+    return characters
 
 #------------------
 #main
@@ -80,6 +96,9 @@ def main():
 
     #load characters
     characters = loadCharacters()
+
+    #display menu
+    displayMenu()
 
     #menu logic for user input
     while True:
@@ -95,18 +114,13 @@ def main():
             deleteCharacter(characters)
         elif answer == "battle":
             battle(characters)
+        elif answer == "menu":
+            displayMenu()
         elif answer == "exit":
             break
+        else:
+            print("Invalid choice. Try again.\n")
 
-
-
-    #Ask if the user would like to generate a character
-    answer = AskYesOrNo("\nWould you like to create a character? y or n: ")
-
-    if answer == "y" :
-        play()
-    else :
-        print("")
     print("Bye!")
 
 #------------------
@@ -152,6 +166,7 @@ def displayMenu():
     print("search: Search for a character by name")
     print("delete: Remove a character")
     print("battle: Fight between two characters")
+    print("menu:   Display the menu again")
     print("exit:   Leave the program")
     print()
 
@@ -190,7 +205,7 @@ def play():
 #Add character
 #-----------------------
 def addCharacter(characters):
-    print("\n CREATE NEW CHARACTER\n")
+    print("\nCREATE NEW CHARACTER")
     #request name & check if unique
     name = fetchUsername(characters)
     #create character with name
@@ -201,10 +216,6 @@ def addCharacter(characters):
     writeCharacter(character)
     #display character
     showCharacter(character)
-
-
-
-
 
 #-------------------------------------------------------------
 #Generate at least 5 different characteristics of a character
@@ -259,7 +270,6 @@ def createCharacter(userName):
         userName,
         className,
         health,
-        health,
         defense,
         strength,
         critChance,
@@ -286,9 +296,9 @@ def showCharacter(character):
     totalBattles = (character[WINS]+character[LOSSES])
 
     if totalBattles == 0:
-        WIN_RATE = "N/A"
+        winRate = "N/A"
     else:
-        WIN_RATE = character[WINS] / totalBattles * 100
+        winRate = character[WINS] / totalBattles * 100
 
     print(f"\nNAME:         {character[NAME]}")
     print(f"CLASS:        {character[CLASS]}")
@@ -299,19 +309,25 @@ def showCharacter(character):
     print(f"Crit Damage:  {character[CRIT_DAMAGE]}")
     print(f"Intellegence: {character[INTELLIGENCE]}")
     print(f"Speed:        {character[SPEED]}")
-    print(f"\nWeapon:       {character[WEAPON]}\n")
+    print(f"\nWeapon:       {character[WEAPON]}")
     print(f"Weapon Damage:  {character[WEAPON_DAMAGE]}\n")
-    print(f"\Armor:       {character[ARMOR]}\n")
-    print(f"\Pet:         {character[PET]}\n")
-    print(f"\Wins:         {character[WINS]}\n")
-    print(f"\Losses:         {character[LOSSES]}")
-    print(f"\Win Rate:         {WIN_RATE}%")
+    print(f"Armor:        {character[ARMOR]}\n")
+    print(f"Pet:          {character[PET]}\n")
+    print(f"Wins:         {character[WINS]}")
+    print(f"Losses:       {character[LOSSES]}")
+    print(f"Win Rate:     {winRate}%\n")
 
 #--------------------------
 #List all Characters
 #--------------------------
-def characterList():
-    print()
+def characterList(characters):
+    print("\n ALL CHARACTERS\n")
+    #character position in list
+    position = 1
+    #for each character in the list
+    for character in characters:
+        print(f"{position}. {character[NAME]} - HP: {character[MAX_HP]}, DEF: {character[DEFENSE]}, STR: {character[STRENGTH]}, W/L: {character[WINS]}-{character[LOSSES]}")
+        position += 1
 
 #-------------------------------
 #Search for a Character by name
