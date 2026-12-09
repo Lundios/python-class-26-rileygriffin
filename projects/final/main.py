@@ -85,6 +85,12 @@ def loadCharacters():
 
     return characters
 
+#save list of characters in list to file
+def saveCharacters(characters): 
+     with open(FILENAME, "w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerows(characters)
+
 #------------------
 #main
 #------------------
@@ -102,7 +108,7 @@ def main():
 
     #menu logic for user input
     while True:
-        answer = input("Your choice: ").strip().lower()
+        answer = input("\nYour choice: ").strip().lower()
 
         if answer == "create":
             addCharacter(characters)
@@ -121,7 +127,7 @@ def main():
         else:
             print("Invalid choice. Try again.\n")
 
-    print("Bye!")
+    print("\nBye!")
 
 #------------------
 # yes or no logic 
@@ -130,9 +136,21 @@ def AskYesOrNo(question):
     answer = input(question).lower()
 
     while answer != "y" and answer != "n":
-        answer = input("\nInvalid, please enter y or n: ").lower()
+        answer = input("Invalid, please enter y or n: ").lower()
     
     return answer
+
+#---------------------
+# ask for number logic
+#---------------------
+def askNumber(question, low, high):
+    while True:
+        number = input(question).strip()
+
+        if number.isdigit() and int(number) >= low and int(number) <= high:
+            return int(number)
+        else:
+            print(f"Invalid, please enter a number from {low} to {high}.")
 
 #---------------------
 # Character name logic
@@ -298,24 +316,24 @@ def showCharacter(character):
     if totalBattles == 0:
         winRate = "N/A"
     else:
-        winRate = character[WINS] / totalBattles * 100
-
-    print(f"\nNAME:         {character[NAME]}")
-    print(f"CLASS:        {character[CLASS]}")
-    print(f"\nHealth:       {character[MAX_HP]}")
-    print(f"Defense:      {character[DEFENSE]}")
-    print(f"Strength:     {character[STRENGTH]}")
-    print(f"Crit Chance:  {character[CRIT_CHANCE]}")
-    print(f"Crit Damage:  {character[CRIT_DAMAGE]}")
-    print(f"Intellegence: {character[INTELLIGENCE]}")
-    print(f"Speed:        {character[SPEED]}")
-    print(f"\nWeapon:       {character[WEAPON]}")
-    print(f"Weapon Damage:  {character[WEAPON_DAMAGE]}\n")
-    print(f"Armor:        {character[ARMOR]}\n")
-    print(f"Pet:          {character[PET]}\n")
-    print(f"Wins:         {character[WINS]}")
-    print(f"Losses:       {character[LOSSES]}")
-    print(f"Win Rate:     {winRate}%\n")
+        winRate = f"{character[WINS] / totalBattles * 100}%"
+    #character stat display
+    print(f"\nNAME:          {character[NAME]}")
+    print(f"CLASS:         {character[CLASS]}")
+    print(f"\nHealth:        {character[MAX_HP]}")
+    print(f"Defense:       {character[DEFENSE]}")
+    print(f"Strength:      {character[STRENGTH]}")
+    print(f"Crit Chance:   {character[CRIT_CHANCE]}")
+    print(f"Crit Damage:   {character[CRIT_DAMAGE]}")
+    print(f"Intellegence:  {character[INTELLIGENCE]}")
+    print(f"Speed:         {character[SPEED]}")
+    print(f"\nWeapon:        {character[WEAPON]}")
+    print(f"Weapon Damage: {character[WEAPON_DAMAGE]}\n")
+    print(f"Armor:         {character[ARMOR]}\n")
+    print(f"Pet:           {character[PET]}\n")
+    print(f"Wins:          {character[WINS]}")
+    print(f"Losses:        {character[LOSSES]}")
+    print(f"Win Rate:      {winRate}")
 
 #--------------------------
 #List all Characters
@@ -332,27 +350,53 @@ def characterList(characters):
 #-------------------------------
 #Search for a Character by name
 #-------------------------------
-def findCharacter(character):
-    print()
+def findCharacter(characters):
+    print("\n SEARCH FOR A CHARACTER\n")
+    #user input for name to search for
+    searchName = input("Enter the name you'd like to search for: ").strip().lower()
+
+    found = False
+
+    #search through character list and check each name to the input
+    for character in characters:
+        if searchName in character[NAME].lower():
+            #display character if name found
+            showCharacter(character)
+            found = True
+
+    #display output if character not found
+    if found == False:
+        print("Character not found.\n")
 
 #-------------------
 #Delete a Character
 #-------------------
-def deleteCharacter(character):
-    print()
+def deleteCharacter(characters):
+    print("\nDELETE A CHARACTER\n")
+    #user input for name to delete
+    deleteName = input("Enter the name you'd like to delete: ").strip().lower()
 
+    index = characterIndex(characters, deleteName)
 
+    #remove character based off input if exist
+    if index == -1:
+        print("No character found.")
+    else:
+        #confirm deletion
+        showCharacter(characters[index])
+        answer = AskYesOrNo(f"Are you sure you want to permanent delete {characters[index][NAME]}? y or n: ")
+    
+        if answer == "y":
+            #pop removed character off current data list
+            removedCharacter = characters.pop(index)
 
-
-
-
-
+            #resave data so CSV removes character
+            saveCharacters(characters)
+            print(f"Character {removedCharacter[NAME]} has been deleted.")
+            
 #=======
 #BATTLE
 #=======
-
-
-
 
 #------------------
 #function to attack 
@@ -363,29 +407,36 @@ def attack(attacker, defender):
     defender[2] -= damage
 
 #---------------------------------------------------------
-#battle between two characters and declares winner
+#battle menu for setup
 #---------------------------------------------------------
-def battle(player, enemy):
-    print(f" {player[0]} VS {enemy[0]}\n")
+def battle(characters):
 
-    #attack sequence
-    while player[2] > 0 and enemy[2] > 0:
-        attack(player, enemy)
+    print("\nBATTLE SETUP\n")
+    #ask the user if they would like to pick the two characters to battle or if they would like to create a random battle between two existing characters. 
+    #ask the user if they would like to control the turn based battle system or if they would like the system to automatically battle for them. 
 
-        attack(enemy, player)
+    #ask for choose characters or random battle
+    #ask for control or random
 
-        print(f" {player[0]} HP : {player[2]}  and  {enemy[0]} HP: {enemy[2]}")
+    print("(1) Select both characters")
+    print("(2) Autoselect two characters")
+    charactersDecsion = askNumber("Select a number: ", 1, 2)
 
-    #win message
-    if player[2] > 0: 
-        print(f"\nYou've defeated {enemy[0]}.\n")
+    if charactersDecsion == 1:
+        characterList(characters)
+        firstCharacter = askNumber ("Select the number of the character you'd like to choose:", 1, len(characters)+1)
+        secondCharacter = askNumber("Select the number of the character you'd like to oppose: ", 1, len(characters)+1)
     else:
-        print(f"\n{enemy[0]} has slain you.\n")
+        firstCharacter(random(0, len(characters)))
 
+    print("(1) Manual control of fight")
+    print("(2) Autobattle")
+    battleStyle = askNumber("Select a number: ", 1, 2)
 
+    if battleStyle == 1:
 
-
-
+    else:
+        
 #----
 #run
 #----
