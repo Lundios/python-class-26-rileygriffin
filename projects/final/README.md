@@ -1,5 +1,7 @@
-GOOD INPUTS
+#test cases
 
+## GOOD INPUTS
+'''
 ===================================
  SKYBLOCK CHARACTER MANAGER
 ===================================
@@ -83,9 +85,11 @@ Win Rate:      N/A
 Your choice: exit
 
 Bye!
+'''
 
-BAD INPUTS
+## BAD INPUTS
 
+'''
 ===================================
  SKYBLOCK CHARACTER MANAGER
 ===================================
@@ -130,9 +134,11 @@ No character found.
 Your choice: exit
 
 Bye!
+'''
 
-BATTLE WINS AND STAT CHANGES
+## BATTLE WINS AND STAT CHANGES
 
+'''
 Your choice: list
 
 ALL CHARACTERS
@@ -273,3 +279,4 @@ ALL CHARACTERS
 Your choice: exit
 
 Bye!
+'''

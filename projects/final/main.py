@@ -216,7 +216,7 @@ def createCharacter(userName):
     strength = random.randint(20, 120)
     critChance = random.randint(20, 100)
     critDamage = random.randint(30, 150)
-    intellegence = random.randint(50, 1000)
+    intelligence = random.randint(50, 1000)
     speed = random.randint(100, 300)
 
     #Use a random number and if statement to generate a dungeons class
@@ -224,7 +224,7 @@ def createCharacter(userName):
 
     if roll == 1:
         className = "Mage"
-        intellegence += 300
+        intelligence += 300
     elif roll == 2:
         className = "Berserker"
         strength += 60
@@ -232,7 +232,7 @@ def createCharacter(userName):
     elif roll == 3:
         className = "Healer"
         health += 400
-        intellegence += 100
+        intelligence += 100
     elif roll == 4:
         className = "Archer"
         critChance += 20
@@ -263,7 +263,7 @@ def createCharacter(userName):
         strength,
         critChance,
         critDamage,
-        intellegence,
+        intelligence,
         speed,
         weapons[weaponRoll],
         weaponDamage[weaponRoll],
@@ -297,7 +297,7 @@ def showCharacter(character):
     print(f"Strength:      {character[STRENGTH]}")
     print(f"Crit Chance:   {character[CRIT_CHANCE]}")
     print(f"Crit Damage:   {character[CRIT_DAMAGE]}")
-    print(f"Intellegence:  {character[INTELLIGENCE]}")
+    print(f"Intelligence:  {character[INTELLIGENCE]}")
     print(f"Speed:         {character[SPEED]}")
     print(f"\nWeapon:        {character[WEAPON]}")
     print(f"Weapon Damage: {character[WEAPON_DAMAGE]}\n")
@@ -356,7 +356,7 @@ def deleteCharacter(characters):
     else:
         #confirm deletion
         showCharacter(characters[index])
-        answer = AskYesOrNo(f"Are you sure you want to permanent delete {characters[index][NAME]}? y or n: ")
+        answer = AskYesOrNo(f"Are you sure you want to permanently delete {characters[index][NAME]}? y or n: ")
     
         if answer == "y":
             #pop removed character off current data list
@@ -379,9 +379,9 @@ def battle(characters):
 
     print("\nBATTLE SETUP\n")
 
-    #check for atleast 2 chracters
+    #check for at least 2 chracters
     if len(characters) < 2:
-        print("You need atleast 2 characters to battle.\n")
+        print("You need at least 2 characters to battle.\n")
         return
     
     #ask the user if they would like to pick the two characters to battle or if they would like to create a random battle between two existing characters. 
@@ -392,10 +392,10 @@ def battle(characters):
 
     print("(1) Select both characters")
     print("(2) Autoselect two characters")
-    charactersDecsion = askNumber("Select a number: ", 1, 2)
+    charactersDecision = askNumber("Select a number: ", 1, 2)
 
     #character selects both characters
-    if charactersDecsion == 1:
+    if charactersDecision == 1:
         #display list of characters for user to pick from
         characterList(characters)
         #prompt for character selection
@@ -462,7 +462,7 @@ def fight(fighters, manual):
     print(f"\n{fighters[0][NAME]} VS {fighters[1][NAME]}\n")
 
     if manual:
-        print(f"You are controling {fighters[0][NAME]}")
+        print(f"You are controlling {fighters[0][NAME]}")
 
     #decide who goes first off of speed
     if fighters[0][SPEED] >= fighters[1][SPEED]:
@@ -569,11 +569,11 @@ def playerChoice(character, hp, healsLeft):
     print("(3) Run")
     #ask for user choice then store their answer
     while True:
-        playerDecsion = askNumber("Select a number: ", 1, 3)
+        playerDecision = askNumber("Select a number: ", 1, 3)
 
-        if playerDecsion == 1:
+        if playerDecision == 1:
             return "strike"
-        elif playerDecsion == 2:
+        elif playerDecision == 2:
             if healsLeft[0] > 0:
                 return "heal"
             else:
@@ -611,7 +611,7 @@ def attack(attacker, defender):
 #----
 def heal(character):
     #allow the character to heal themselves by creating a random value and adding it to their hit/health points
-    #random percent from 10% to 30% of hp on top of the characters intellegence giving increase
+    #random percent from 10% to 30% of hp on top of the characters intelligence giving increase
     return int(character[MAX_HP] * random.randint(10, 30) / 100) + character[INTELLIGENCE] // 10
 
 
