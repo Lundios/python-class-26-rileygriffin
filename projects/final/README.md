@@ -280,3 +280,49 @@ Your choice: exit
 
 Bye!
 '''
+
+##chart showing test data input, expected output, and results to show that you tested your program and fixed any results that produced errors.
+
+#inputs for menu are checked if proper
+'''
+Your choice: test
+Invalid choice. Try again.
+'''
+
+#inputs for yes or no questions are forced proper
+'''
+Are you sure you want to permanently delete riley? y or n: test
+Invalid, please enter y or n: 
+'''
+
+#inputs for numbers are forced within range
+'''
+(1) Select both characters
+(2) Autoselect two characters
+Select a number: invalid
+Invalid, please enter a number from 1 to 2.
+Select a number: 3
+Invalid, please enter a number from 1 to 2.
+Select a number: 
+'''
+
+#character search only works for valid input
+'''
+Enter the name you'd like to search for: test
+Character not found.
+
+
+Your choice: 
+'''
+
+#create username has to be something and not already exist
+
+'''
+What would you like your username to be? 
+Username cannot be blank. Try again.
+
+What would you like your username to be? riley
+riley is already in use. Try again.
+
+What would you like your username to be? 
+'''

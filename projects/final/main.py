@@ -338,7 +338,7 @@ def findCharacter(characters):
 
     #display output if character not found
     if found == False:
-        print("Character not found.\n")
+        print("Character not found.")
 
 #-------------------
 #Delete a Character
@@ -598,6 +598,11 @@ def attack(attacker, defender):
     #defend part of damage using simple formula find percent reduction
     defend = defender[DEFENSE] / (defender[DEFENSE] + 200)
     damage = damage * (1 - defend)
+
+    #randomize damage by +- 30%
+    randomFactor = random.randint(70,130)
+
+    damage = damage/100 * randomFactor
 
     #convert damage to an int and make sure greater than 1 before returning it
     damage = int(damage)
